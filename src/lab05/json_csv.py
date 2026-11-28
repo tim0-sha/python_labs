@@ -4,6 +4,14 @@ import csv
 
 from src.lab04.io_txt_csv import ensure_parent_dir
 
+def check_extension(path: str, extension: str) -> None:
+    """
+    Проверяет, что у файла path нужное расширение (например, ".json").
+    """
+    if Path(path).suffix.lower() != extension:
+        raise ValueError(f"Неверный тип файла: {path} (ожидалось {extension})")
+
+
 def json_to_csv(json_path: str, csv_path: str) -> None:
     """
     Преобразует JSON-файл в CSV.
